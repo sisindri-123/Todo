@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>B.Tech Students Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<h2>B.Tech Students Details</h2>
+
+<table id="studentsTable">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Age</th>
+            <th>Department</th>
+            <th>Register Number</th>
+            <th>Gender</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Data will be inserted here by JavaScript -->
+    </tbody>
+</table>
+
+<script>
+    // B.Tech students data
+    const students = [
+        { firstName: "Ravi", lastName: "Kumar", age: 20, department: "CSE", regNo: "BT202301", gender: "Male" },
+        { firstName: "Anita", lastName: "Sharma", age: 21, department: "ECE", regNo: "BT202302", gender: "Female" },
+        { firstName: "Suresh", lastName: "Reddy", age: 22, department: "EEE", regNo: "BT202303", gender: "Male" },
+        { firstName: "Priya", lastName: "Singh", age: 20, department: "IT", regNo: "BT202304", gender: "Female" },
+        { firstName: "Amit", lastName: "Verma", age: 21, department: "MECH", regNo: "BT202305", gender: "Male" }
+    ];
+
+    const tableBody = document.querySelector("#studentsTable tbody");
+
+    students.forEach(student => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${student.firstName}</td>
+            <td>${student.lastName}</td>
+            <td>${student.age}</td>
+            <td>${student.department}</td>
+            <td>${student.regNo}</td>
+            <td>${student.gender}</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+</script>
+
+</body>
+</html>

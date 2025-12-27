@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In, Register, Catalog</title>
+    <link rel="stylesheet" href="signin.css">
+    
+    <style>
+        .section { display: none; }
+        .active { display: block; }
+
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+
+        .form-group { margin-bottom: 15px; }
+        input { padding: 8px; width: 90%; }
+        button { padding: 10px; cursor: pointer; }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background: #333;
+            color: rgb(103, 25, 25);
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 15px; }
+        .nav-links a { color: rgb(17, 150, 88); text-decoration: none; }
+
+        .hero { text-align: center; padding: 40px; background: #a34168; }
+
+        .category-btn { padding: 8px 15px; margin: 5px; }
+
+        .product {
+            display: inline-block;
+            border: 1px solid #3735b8;
+            padding: 10px;
+            margin: 10px;
+            width: 220px;
+            text-align: center;
+        }
+
+        .hidden { display: none; }
+
+        .cart {
+            border: 1px solid #050333;
+            padding: 10px;
+            margin: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .qty-btn { padding: 5px 10px; }
+        .remove-btn { background: red; color: rgb(197, 69, 186); border: none; }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= SIGN IN ================= -->
+<center><div id="signin-section" class="section active">
+    <h2>Sign In</h2>
+    <form id="signin-form">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" required>
+        </div>
+        <button type="submit">Sign In</button>
+        <p align="center">
+            <a href="#" id="register-link">Don't have an account? Register</a>
+        </p>
+    </form>
+</div></center>
+
+<!-- ================= REGISTER ================= -->
+<center>
+    <div id="register-section" class="section">
+    <h2 align="center">Register</h2>
+    <form id="register-form">
+        <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+        </div>
+        <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="reg-email" required>
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="reg-password" required>
+        </div>
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" required>
+        </div>
+        <button type="submit">Register</button>
+        <p align="center">
+            <a href="#" id="signin-link">Already have an account? Sign In</a>
+        </p>
+    </form>
+</div>
+</center>
+
+<!-- ================= CATALOG ================= -->
+<div id="catalog-section" class="section">
+
+    <div class="navbar">
+        <h2>Dessert Catalog</h2>
+        <input type="text" id="search" placeholder="Search...">
+        <button id="search-btn">Search</button>
+    </div>
+
+    <div class="hero">
+        <h3>Welcome to Our Dessert Shop</h3>
+    </div>
+
+    <div align="center class row=category-btn">
+        <button class="category-btn" data-category="all">All</button>
+        <button class="category-btn" data-category="cakes">Cakes</button>
+        <button class="category-btn" data-category="icecream">Ice Cream</button>
+        <button class="category-btn" data-category="cookies">Cookies</button>
+    </div>
+
+    <div class="catalog" align="center">
+        <div class="product" data-category="cakes">
+            <img src="C:\Users\ASUS\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 180614.png" alt="Product 2">
+            <h3>Chocolate Cake</h3>
+            <p>Rich chocolate cake</p>
+            <p>₹1600</p>
+            <button class="add-to-cart" data-product="Chocolate Cake" data-price="1600">Add</button>
+        </div>
+
+        <div class="product" data-category="icecream">
+            <img src="C:\Users\ASUS\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 180614.png" alt="Product 2">
+            <h3>Vanilla Ice Cream</h3>
+            <p>Creamy vanilla</p>
+            <p>₹480</p>
+            <button class="add-to-cart" data-product="Vanilla Ice Cream" data-price="480">Add</button>
+        </div>
+
+        <div class="product" data-category="cookies">
+            <img src="C:\Users\ASUS\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 180614.png" alt="Product 2">
+            <h3>Chocolate Cookies</h3>
+            <p>Fresh baked</p>
+            <p>₹640</p>
+            <button class="add-to-cart" data-product="Cookies" data-price="640">Add</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h3>Cart</h3>
+        <div id="cart-items"></div>
+        <strong>Total: ₹<span id="total">0</span></strong>
+    </div>
+
+</div>
+
+<script>
+/* ========== SECTION SWITCHING ========== */
+const sections = document.querySelectorAll('.section');
+function showSection(id) {
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+/* ========== SIGN IN VALIDATION ========== */
+document.getElementById('signin-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = emailRegex.test(document.getElementById('email').value);
+    const pass = document.getElementById('password').value.length >= 6;
+
+    if (!email || !pass) {
+        alert("Invalid email or password (min 6 chars)");
+        return;
+    }
+    showSection('catalog-section');
+});
+
+/* ========== REGISTER VALIDATION ========== */
+document.getElementById('register-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const email = emailRegex.test(document.getElementById('reg-email').value);
+    const pass = document.getElementById('reg-password').value;
+    const confirm = document.getElementById('confirmPassword').value;
+
+    if (!email || pass.length < 6 || pass !== confirm) {
+        alert("Check email & passwords (min 6 chars, must match)");
+        return;
+    }
+    alert("Registration Successful!");
+    showSection('catalog-section');
+});
+
+document.getElementById('register-link').onclick = () => showSection('register-section');
+document.getElementById('signin-link').onclick = () => showSection('signin-section');
+
+/* ========== CART LOGIC ========== */
+let cart = [];
+const cartItems = document.getElementById('cart-items');
+const totalSpan = document.getElementById('total');
+
+document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.onclick = () => {
+        const name = btn.dataset.product;
+        const price = Number(btn.dataset.price);
+        const item = cart.find(i => i.name === name);
+        item ? item.qty++ : cart.push({ name, price, qty: 1 });
+        updateCart();
+    };
+});
+
+function updateCart() {
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, i) => {
+        total += item.price * item.qty;
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                ${item.name} x ${item.qty}
+                <button onclick="removeItem(${i})">❌</button>
+            </div>`;
+    });
+    totalSpan.textContent = total;
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    updateCart();
+}
+
+/* ========== SEARCH & CATEGORY FILTER ========== */
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+document.getElementById('search-btn').onclick = () => {
+    const q = search.value.toLowerCase();
+    document.querySelectorAll('.product').forEach(p => {
+        p.classList.toggle('hidden', !p.innerText.toLowerCase().includes(q));
+    });
+};
+
+document.querySelectorAll('.category-btn').forEach(btn => {
+    btn.onclick = () => {
+        const cat = btn.dataset.category;
+        document.querySelectorAll('.product').forEach(p => {
+            p.classList.toggle('hidden', cat !== 'all' && p.dataset.category !== cat);
+        });
+    };
+});
+</script>
+
+</body>
+</html>

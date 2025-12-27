@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In, Register, Catalog</title>
+    <link rel="stylesheet" href="signin.css">
+    <link rel="stylesheet" href="registration.css">
+    <link rel="stylesheet" href="catalog.css">
+    <style>
+        .section {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .cart {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 5px;
+            border: 1px solid #ddd;
+        }
+        .cart-item span {
+            flex: 1;
+        }
+        .quantity {
+            margin: 0 10px;
+        }
+        .qty-btn, .remove-btn {
+            padding: 5px 10px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        .remove-btn {
+            background: #f00;
+            color: white;
+            border: none;
+        }
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: #f4f4f4;
+            margin-bottom: 20px;
+        }
+        .hero h2 {
+            margin-bottom: 10px;
+        }
+        .categories {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .category-list {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .category-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #e0e0e0;
+            border: 1px solid #ccc;
+        }
+        .category-btn:hover {
+            background: #d0d0d0;
+        }
+        .product {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        .product.hidden {
+            display: none;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: #333;
+            color: white;
+        }
+        .nav-brand h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links li {
+            margin: 0 15px;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+        .nav-search {
+            display: flex;
+        }
+        .nav-search input {
+            padding: 5px;
+            margin-right: 5px;
+        }
+        .nav-search button {
+            padding: 5px 10px;
+            background: #555;
+            color: rgb(217, 122, 122);
+            border: none;
+            cursor: pointer;
+        }
+        .nav-search button:hover {
+            background: #777;
+        }
+    </style>
+</head>
+<body>
+    <div id="signin-section" class="section active">
+        <div class="signin-container">
+            <center><h1>Sign In</h1></center>
+            <form id="signin-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit">Sign In</button>
+                <center>
+                    <p class="text-center mt-3">
+                        <a href="#">Forgot Password?</a>
+                    </p>
+                    <p class="text-center mt-3">
+                        <a href="#" id="register-link">Don't have an account? Register here</a>
+                    </p>
+                </center>
+            </form>
+        </div>
+    </div>
+
+    <div id="register-section" class="section">
+        <div class="container">
+            <h1>Register</h1>
+            <form id="register-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                <button type="submit">Register</button>
+                <p class="text-center mt-3">
+                    <a href="#" id="signin-link">Already have an account? Sign In</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div id="catalog-section" class="section">
+        <header>
+            <nav class="navbar">
+                <div class="nav-brand">
+                    <h1>Our Dessert Catalog</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="nav-search">
+                    <input type="text" id="search" placeholder="Search products...">
+                    <button id="search-btn">Search</button>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Welcome to Our Dessert Catalog</h2>
+                <p>Discover delicious desserts in our collection.</p>
+            </section>
+            <!-- Categories -->
+            <section class="categories">
+                <h3>Categories</h3>
+                <div class="category-list">
+                    <button class="category-btn" data-category="all">All</button>
+                    <button class="category-btn" data-category="cakes">Cakes</button>
+                    <button class="category-btn" data-category="icecream">Ice Cream</button>
+                    <button class="category-btn" data-category="cookies">Cookies</button>
+                    <button class="category-btn" data-category="pastries">Pastries</button>
+                </div>
+            </section>
+            <section class="catalog">
+                <div class="product" data-category="ice cream">
+                    <img src="C:\Users\ketha\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 175224.png" alt="Vanilla Ice Cream">
+                    
+                    <h2>vanella ice cream</h2>
+                    <p>Rich and moist vanella ice cream.</p>
+                    <p class="price">₹1600</p>
+                    <button class="add-to-cart" data-product="Chocolate Cake" data-price="1600">Add to Cart</button>
+                </div>
+                <div class="product" data-category="icecream">
+                    <img src="C:\Users\ketha\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 175617.png" alt="Vanilla Ice Cream">
+                    <h2>Vanilla Ice Cream</h2>
+                    <p>Creamy vanilla ice cream scoop.</p>
+                    <p class="price">₹480</p>
+                    <button class="add-to-cart" data-product="Vanilla Ice Cream" data-price="480">Add to Cart</button>
+                </div>
+                <div class="product" data-category="cookies">
+                    <img src="C:\Users\ketha\OneDrive\Pictures\Screenshots\Screenshot 2025-12-22 175750.png"alt="Chocolate Chip Cookies">
+                    <h2>Chocolate Chip Cookies</h2>
+                    <p>Chewy cookies with chocolate chips.</p>
+                    <p class="price">₹640</p>
+                    <button class="add-to-cart" data-product="Chocolate Chip Cookies" data-price="640">Add to Cart</button>
+                </div>
+                <div class="product" data-category="pastries">
+                    <img src="C:\Users\ketha\OneDrive\Pictures\Screenshots\Screenshot 2025-12-21 142129.png"alt="Croissant">
+                    <h2>Croissant</h2>
+                    <p>Flaky and buttery croissant.</p>
+                    <p class="price">₹320</p>
+                    <button class="add-to-cart" data-product="Croissant" data-price="320">Add to Cart</button>
+                </div>
+                <!-- Add more products as needed -->
+            </section>
+            <div class="cart">
+                <h2>Cart</h2>
+                <div id="cart-items"></div>
+                <p>Total: ₹<span id="total">0.00</span></p>
+            </div>
+        </main>
+        <footer>
+            <p>&copy; 2025 Our Dessert Shop. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        const signinForm = document.getElementById('signin-form');
+        const registerForm = document.getElementById('register-form');
+        const signinSection = document.getElementById('signin-section');
+        const registerSection = document.getElementById('register-section');
+        const catalogSection = document.getElementById('catalog-section');
+        const cartItems = document.getElementById('cart-items');
+        const totalSpan = document.getElementById('total');
+        const searchInput = document.getElementById('search');
+        const searchBtn = document.getElementById('search-btn');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const products = document.querySelectorAll('.product');
+        let cart = [];
+        let total = 0;
+        let currentCategory = 'all';
+
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            section.classList.add('active');
+        }
+
+        signinForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            // Simulate login check: if email and password are not empty, success
+            if (email && password) {
+                showSection(catalogSection);
+            } else {
+                showSection(registerSection);
+            }
+        });
+
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // After register, go to catalog
+            showSection(catalogSection);
+        });
+
+        document.getElementById('register-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSection(registerSection);
+        });
+
+        document.getElementById('signin-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            showSection(signinSection);
+        });
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.getAttribute('data-product');
+                const price = parseFloat(this.getAttribute('data-price'));
+                const existing = cart.find(item => item.product === product);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ product, price, quantity: 1 });
+                }
+                updateCart();
+            });
+        });
+
+        function updateCart() {
+            cartItems.innerHTML = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.product}</span>
+                    <button class="qty-btn" data-action="decrease" data-index="${index}">-</button>
+                    <span class="quantity">${item.quantity}</span>
+                    <button class="qty-btn" data-action="increase" data-index="${index}">+</button>
+                    <span>₹${itemTotal.toFixed(2)}</span>
+                    <button class="remove-btn" data-index="${index}">Remove</button>
+                `;
+                cartItems.appendChild(div);
+            });
+            totalSpan.textContent = total.toFixed(2);
+        }
+
+        // Event delegation for cart buttons
+        cartItems.addEventListener('click', function(e) {
+            const index = parseInt(e.target.getAttribute('data-index'));
+            if (e.target.classList.contains('qty-btn')) {
+                const action = e.target.getAttribute('data-action');
+                if (action === 'increase') {
+                    cart[index].quantity += 1;
+                } else if (action === 'decrease' && cart[index].quantity > 1) {
+                    cart[index].quantity -= 1;
+                }
+                updateCart();
+            } else if (e.target.classList.contains('remove-btn')) {
+                cart.splice(index, 1);
+                updateCart();
+            }
+        });
+
+        // Checkout (placeholder)
+        document.getElementById('checkout').addEventListener('click', function() {
+            alert('Checkout functionality not implemented yet.');
+        });
+
+        // Search functionality
+        searchBtn.addEventListener('click', function() {
+            const query = searchInput.value.toLowerCase();
+            products.forEach(product => {
+                const title = product.querySelector('h2').textContent.toLowerCase();
+                const desc = product.querySelector('p').textContent.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    product.classList.remove('hidden');
+                } else {
+                    product.classList.add('hidden');
+                }
+            });
+        });
+
+        // Category filtering
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                currentCategory = this.getAttribute('data-category');
+                filterProducts();
+            });
+        });
+
+        function filterProducts() {
+            products.forEach(product => {
+                const cat = product.getAttribute('data-category');
+                if (currentCategory === 'all' || cat === currentCategory) {
+                    product.classList.remove('hidden');
+                } else {
+                    product.classList.add('hidden');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

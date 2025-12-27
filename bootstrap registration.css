@@ -1,0 +1,26 @@
+body {
+    background-color: #69a3fa;
+    text-align: center;
+    
+}
+        .registration-form {
+            max-width: 10px;
+            margin: 10px auto;
+            background: rgb(107, 232, 107);
+            padding: 5px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(100, 100, 100, 0.838);
+            text-align: center;
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .container {
+    background-color: rgb(109, 117, 221);
+    padding: 5px;
+    border-radius: 1px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 50%;
+    max-width: 30px;
+}

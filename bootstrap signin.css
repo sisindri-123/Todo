@@ -1,0 +1,30 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.form-signin {
+    background: rgba(168, 153, 153, 0.9);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(47, 215, 78, 0.921);
+}
+
+.btn-primary {
+    background-color: #667eea;
+    border-color: #73f4e7;
+}
+
+.btn-primary:hover {
+    background-color: #5a6fd8;
+    border-color: #c079ae;
+}
+
+.form-floating > label {
+    color: #6c757d;
+}
+
+.form-control:focus {
+    border-color: #66d4ea;
+    box-shadow: 0 0 0 0.2rem rgba(87, 222, 46, 0.764);
+}

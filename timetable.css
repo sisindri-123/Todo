@@ -1,0 +1,127 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f8f9fa;
+}
+
+h1 {
+    text-align: center;
+    color: #963737;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0 auto;
+    background-color: rgb(144, 50, 50);
+    box-shadow: 0 0 10px rgba(24, 1, 1, 0.1);
+}
+
+th, td {
+    border: 1px solid #1564b4;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #16a4ba;
+    color: rgb(176, 4, 4);
+    font-weight: bold;
+}
+
+tr:nth-child(1) {
+    background-color: #cce7ff;
+}
+
+tr:nth-child(2) {
+    background-color: #d4edda;
+}
+
+tr:nth-child(3) {
+    background-color: #fff3cd;
+}
+
+tr:nth-child(4) {
+    background-color: #f8d7da;
+}
+
+tr:nth-child(5) {
+    background-color: #e2e3e5;
+}
+
+tr:nth-child(6) {
+    background-color: #e7c6ff;
+}
+
+tr:nth-child(7) {
+    background-color: #d4f1d4;
+}
+
+tr:hover {
+    background-color: #dee2e6;
+}
+
+td:first-child {
+    background-color: #ffeaa7;
+    font-weight: bold;
+}
+
+td:nth-child(2) {
+    background-color: #f0f8ff;
+}
+
+td:nth-child(3) {
+    background-color: #f5f5dc;
+}
+
+td:nth-child(4) {
+    background-color: #ffe4e1;
+}
+
+td:nth-child(5) {
+    background-color: #e6f7ff;
+}
+
+td:nth-child(6) {
+    background-color: #f0fff0;
+}
+
+td:nth-child(7) {
+    background-color: #81750c;
+}
+
+td:nth-child(8) {
+    background-color: #32302d;
+}
+
+td {
+    color: #333;
+}
+
+tr:nth-child(1) td {
+    border-color: #007bff;
+}
+
+tr:nth-child(2) td {
+    border-color: #28a745;
+}
+
+tr:nth-child(3) td {
+    border-color: #ffc107;
+}
+
+tr:nth-child(4) td {
+    border-color: #dc3545;
+}
+
+tr:nth-child(5) td {
+    border-color: #6c757d;
+}
+
+tr:nth-child(6) {
+    background-color: #e7c6ff;
+}
+
+tr:nth-child(6) td {
+    border-color: #6f42c1;
+}
